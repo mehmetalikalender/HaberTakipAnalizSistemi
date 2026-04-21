@@ -1,0 +1,9 @@
+# Node dependencies
+node_modules/
+haber-takip-api/node_modules/
+haber-takip-api/dist/
+
+
+__pycache__/
+*.pyc
+.env

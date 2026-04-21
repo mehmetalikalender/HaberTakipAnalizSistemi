@@ -1,0 +1,36 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type News {
+  _id: ID!
+  title: String!
+  content: String!
+  author: String
+  source: String
+}
+
+type SimilarNewsResult {
+  Ana_Haber: String!
+  Benzer_Haber: String!
+  Benzerlik_Skoru: Float!
+}
+
+type AuthorActivity {
+  Yazar: String!
+  Aktif_Platform: String!
+  Yayinlanan_Haber_Sayisi: Int!
+}
+
+type ViralNewsResult {
+  Orjinal_Haber: String!
+  Kaynak_Icerigi: String!
+  Farkli_Medyada_Tekrar_Edilme_Sayisi: Int!
+}
+
+type Query {
+  getAllNews: [News!]!
+  getSimilarNews(newsId: String!): [SimilarNewsResult!]!
+  getAuthorActivity(authorName: String!): [AuthorActivity!]!
+  getViralNews(sourceName: String!): [ViralNewsResult!]!
+}

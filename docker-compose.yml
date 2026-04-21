@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  arangodb:
+    image: arangodb:latest #Docker hub dan arangoDb imajını çek 
+    container_name: arangodb_habersistemi
+    environment:
+      - ARANGO_ROOT_PASSWORD=password_ArangoDB #Bir şifre beliriliyoruz
+    ports:
+      - "8529:8529" #ArangoDb web arayüzüne erşim portu
+    volumes:
+      - arangodb_data:/var/lib/arangodb3 #container kapansa bile verilerin silinmemesi için volume tanımı
+
+  api:
+    build: 
+      context: ./haber-takip-api 
+    container_name: nestjs_graphql_api
+    ports:
+      - "3000:3000"
+    restart: always
+    environment:
+      - ARANGO_URL=http://arangodb:8529 
+      - ARANGO_USER=root
+      - ARANGO_PASS=password_ArangoDB
+      - ARANGO_DB_NAME=HaberTakipDB 
+    depends_on:
+      - arangodb
+
+volumes:
+  arangodb_data:
